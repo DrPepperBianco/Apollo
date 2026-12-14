@@ -33,9 +33,9 @@ namespace nvprefs {
   }
 
   nvprefs_interface::~nvprefs_interface() {
-    if (owning_undo_file() && load()) {
-      restore_global_profile();
-    }
+    // No restore here: this is a global, destroyed after logging is torn down, so the log
+    // calls inside restore_global_profile() abort the process. main() already restores on
+    // shutdown, and a leftover undo file is applied on the next start.
     unload();
   }
 
